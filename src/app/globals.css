@@ -116,6 +116,24 @@ body {
   transition: background-color 0.8s ease;
 }
 
+html,
+body,
+body * {
+  cursor: url("/pixel-cursor-light.svg") 2 2, auto !important;
+}
+
+.dark,
+.dark body,
+.dark body * {
+  cursor: url("/pixel-cursor-dark.svg") 2 2, auto !important;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text !important;
+}
+
 .dark body {
   background-color: #0f172a;
 }
