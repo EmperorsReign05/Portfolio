@@ -50,7 +50,7 @@ export default function Hero() {
             className="max-w-xl text-lg text-muted-foreground md:text-xl leading-relaxed"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
-            20 year old Full-stack developer exploring AI solutions and design-driven experiences.
+            21 year old developer exploring security solutions and design-driven experiences.
           </motion.p>
         </div>
 
