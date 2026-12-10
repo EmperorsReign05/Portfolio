@@ -17,7 +17,7 @@ const navLinks: NavLink[] = [
 ];
 
 function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ function ThemeToggle() {
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className="relative p-2 rounded-lg border-2 border-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[2px] active:shadow-none transition-all dark:bg-black dark:border-white dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:bg-gray-50 dark:hover:bg-zinc-900"
       aria-label="Toggle theme"
     >
@@ -69,7 +69,9 @@ export default function Navbar() {
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden p-2 rounded focus:outline-none focus-visible:ring"
-            aria-label="Toggle navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -77,7 +79,10 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul className="md:hidden px-6 pb-4 space-y-2 text-sm font-medium backdrop-blur-md bg-white/80 dark:bg-[#0f172a]/95 border-t border-black/10 dark:border-white/10">
+        <ul
+          id="mobile-navigation"
+          className="md:hidden px-6 pb-4 space-y-2 text-sm font-medium backdrop-blur-md bg-white/80 dark:bg-[#0f172a]/95 border-t border-black/10 dark:border-white/10"
+        >
           {navLinks.map(({ href, label }) => (
             <li key={href}>
               <Link

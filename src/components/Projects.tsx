@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Button } from "./ui/button";
-import { X } from "lucide-react";
 import Image from "next/image";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
 
 const projects = [
   {
@@ -142,6 +148,7 @@ type Project = typeof projects[0];
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const dialogTriggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <section id="projects" className="py-20 px-4 md:px-8">
@@ -157,14 +164,13 @@ export default function Projects() {
         </motion.h2>
         <div className="grid md:grid-cols-2 gap-8 text-left">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.title}
               initial={{ y: 20, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ delay: index * 0.1, duration: 0.6, ease: "easeOut" }}
               viewport={{ once: true }}
               className="group bg-card rounded-xl border-4 border-black box-border overflow-hidden flex flex-col relative transition-all hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
-              onClick={() => setSelectedProject(project)}
             >
               <div className="relative h-48 w-full border-b-4 border-black bg-muted/50 overflow-hidden">
                 {project.imageUrl ? (
@@ -206,78 +212,100 @@ export default function Projects() {
                   )}
                 </div>
 
-                <Button className="w-full border-2 border-black bg-primary text-primary-foreground font-bold hover:translate-y-[2px] hover:shadow-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">
+                <Button
+                  type="button"
+                  aria-label={`View ${project.title} project details`}
+                  onClick={(event) => {
+                    dialogTriggerRef.current = event.currentTarget;
+                    setSelectedProject(project);
+                  }}
+                  className="w-full border-2 border-black bg-primary text-primary-foreground font-bold hover:translate-y-[2px] hover:shadow-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all"
+                >
                   Load Cartridge
                 </Button>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
 
-      <AnimatePresence>
+      <Dialog
+        open={selectedProject !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedProject(null);
+          }
+        }}
+      >
         {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-            onClick={() => setSelectedProject(null)}
+          <DialogContent
+            onCloseAutoFocus={(event) => {
+              if (dialogTriggerRef.current) {
+                event.preventDefault();
+                dialogTriggerRef.current.focus();
+              }
+            }}
+            className="max-h-[90vh] max-w-2xl overflow-y-auto p-6 text-left font-sans md:p-8"
           >
-            <motion.div
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              className="bg-card border rounded-lg p-6 md:p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto relative text-left font-sans" // Using font-sans for readability
-              onClick={(e) => e.stopPropagation()}
-            >
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold md:text-3xl">
+                {selectedProject.title}
+              </DialogTitle>
+              <DialogDescription>
+                {selectedProject.shortDescription}
+              </DialogDescription>
+            </DialogHeader>
 
-              <div className="mb-6">
-                <h2 className="text-2xl md:text-3xl font-bold">{selectedProject.title}</h2>
+            <div className="flex flex-wrap gap-3">
+              {selectedProject.liveUrl && (
+                <Button asChild>
+                  <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer">
+                    View Live Demo
+                  </a>
+                </Button>
+              )}
+              {selectedProject.githubUrl && (
+                <Button variant="secondary" asChild>
+                  <a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer">
+                    GitHub Repo
+                  </a>
+                </Button>
+              )}
+            </div>
+
+            {selectedProject.imageUrl && (
+              <Image
+                src={selectedProject.imageUrl}
+                alt={`${selectedProject.title} screenshot`}
+                width={1280}
+                height={720}
+                className="h-auto w-full rounded-lg border"
+              />
+            )}
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="mb-2 text-xl font-semibold">The Challenge</h3>
+                <p className="leading-relaxed text-muted-foreground">
+                  {selectedProject.caseStudy.challenge}
+                </p>
               </div>
-
-              <div className="flex flex-wrap gap-3 mb-6">
-                {selectedProject.liveUrl && (
-                  <Button asChild><a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer">View Live Demo</a></Button>
-                )}
-                {selectedProject.githubUrl && (
-                  <Button variant="secondary" asChild><a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer">GitHub Repo</a></Button>
-                )}
+              <div>
+                <h3 className="mb-2 text-xl font-semibold">My Solution</h3>
+                <p className="leading-relaxed text-muted-foreground">
+                  {selectedProject.caseStudy.solution}
+                </p>
               </div>
-
-              <div className="mb-6">
-                {selectedProject.imageUrl && (
-                  <Image src={selectedProject.imageUrl} alt={`${selectedProject.title} screenshot`} width={1280} height={720} className="rounded-lg border" />
-                )}
+              <div>
+                <h3 className="mb-2 text-xl font-semibold">Key Technologies</h3>
+                <p className="leading-relaxed text-muted-foreground">
+                  {selectedProject.caseStudy.technologies}
+                </p>
               </div>
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">The Challenge</h3>
-                  <p className="text-muted-foreground leading-relaxed">{selectedProject.caseStudy.challenge}</p>
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">My Solution</h3>
-                  <p className="text-muted-foreground leading-relaxed">{selectedProject.caseStudy.solution}</p>
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">Key Technologies</h3>
-                  <p className="text-muted-foreground leading-relaxed">{selectedProject.caseStudy.technologies}</p>
-                </div>
-              </div>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute top-4 right-4 rounded-full"
-                onClick={() => setSelectedProject(null)}
-              >
-                <X className="h-5 w-5" />
-              </Button>
-            </motion.div>
-          </motion.div>
+            </div>
+          </DialogContent>
         )}
-      </AnimatePresence>
+      </Dialog>
     </section>
   );
 }

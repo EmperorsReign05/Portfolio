@@ -42,17 +42,17 @@ export default function Contact() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="icon" aria-label="LinkedIn" className="bg-primary text-primary-foreground">
-            <Link href="https://www.linkedin.com/in/mohammad-alman-farooqui-10a2b6256/" target="_blank">
+            <Link href="https://www.linkedin.com/in/mohammad-alman-farooqui-10a2b6256/" target="_blank" rel="noopener noreferrer">
               <Linkedin />
             </Link>
           </Button>
           <Button asChild variant="outline" size="icon" aria-label="GitHub" className="bg-primary text-primary-foreground">
-            <Link href="https://github.com/EmperorsReign05" target="_blank">
+            <Link href="https://github.com/EmperorsReign05" target="_blank" rel="noopener noreferrer">
               <Github />
             </Link>
           </Button>
           <Button asChild variant="outline" size="icon" aria-label="X" className="bg-primary text-primary-foreground">
-            <Link href="https://x.com/almanfarooqui_1" target="_blank">
+            <Link href="https://x.com/almanfarooqui_1" target="_blank" rel="noopener noreferrer">
               <X />
             </Link>
           </Button>

@@ -1,11 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useScroll, Text, ScrollControls, PerspectiveCamera, Float } from "@react-three/drei";
+import { useScroll, Text, ScrollControls, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
 import { useTheme } from "next-themes";
-import { motion } from "framer-motion";
 
 const skills = [
     "Next.js", "React", "TypeScript", "Tailwind", "Node.js",
@@ -22,7 +21,6 @@ const TechCard = ({ text, index, total, radius }: { text: string, index: number,
 
     const { theme } = useTheme();
     const isDark = theme === 'dark';
-    const color = isDark ? '#ffffff' : '#000000';
 
     return (
         <group position={[0, y, z]} rotation={[rotationX, 0, 0]}>

@@ -3,14 +3,13 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
 import {
-    Code, Server, Database, Layers, Box, Terminal,
-    Cpu, Globe, Layout, GitFork, Zap, Command,
-    FileJson,
-    Cloud
+    Code, Server, Database, Box, Terminal, Globe, Cloud
 } from "lucide-react";
+import type { ComponentType } from "react";
+import type { LucideProps } from "lucide-react";
 
 // Custom Snake Icon for Python
-const SnakeIcon = (props: any) => (
+const SnakeIcon = (props: LucideProps) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -31,6 +30,10 @@ const SnakeIcon = (props: any) => (
     </svg>
 );
 
+type TechStackItem = {
+    name: string;
+    icon: ComponentType<LucideProps>;
+};
 
 export default function TechStack() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -41,7 +44,7 @@ export default function TechStack() {
 
     const smoothProgress = useSpring(scrollYProgress, { damping: 20, stiffness: 100 });
 
-    const techStack = [
+    const techStack: TechStackItem[] = [
         { name: "Python", icon: SnakeIcon },
         { name: "React", icon: Code },
         { name: "Next.js", icon: Globe },
@@ -98,7 +101,6 @@ export default function TechStack() {
                             key={tech.name}
                             item={tech}
                             index={i}
-                            total={techStack.length}
                             progress={smoothProgress}
                         />
                     ))}
@@ -120,7 +122,7 @@ export default function TechStack() {
     );
 }
 
-const TechBlock = ({ item, index, total, progress }: { item: any, index: number, total: number, progress: MotionValue<number> }) => {
+const TechBlock = ({ item, index, progress }: { item: TechStackItem; index: number; progress: MotionValue<number> }) => {
     const isEven = index % 2 === 0;
 
     // Animation trigger points
@@ -139,7 +141,7 @@ const TechBlock = ({ item, index, total, progress }: { item: any, index: number,
                     ? "md:justify-end md:pr-12" // Desktop Left Column
                     : "md:justify-start md:pl-12" // Desktop Right Column
                 }
-                justify-start pl-2 // Mobile Default
+                justify-start pl-2
             `}
         >
             {/* Stem Branch Connector - Desktop */}
@@ -155,7 +157,7 @@ const TechBlock = ({ item, index, total, progress }: { item: any, index: number,
             {/* The Block */}
             <div className={`
                 relative flex items-center gap-2 md:gap-4 p-2 md:p-3 w-full md:max-w-xs z-10
-                bg-[#ffcd75]   /* Question block yellow */
+                bg-[#ffcd75]
                 border-2 md:border-4 border-black
                 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]
                 hover:-translate-y-1 active:translate-y-0

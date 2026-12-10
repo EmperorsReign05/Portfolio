@@ -53,7 +53,9 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <label className="sr-only" htmlFor="contact-name">Your Name</label>
       <Input
+        id="contact-name"
         type="text"
         name="name"
         placeholder="Your Name"
@@ -62,7 +64,9 @@ export default function ContactForm() {
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      <label className="sr-only" htmlFor="contact-email">Your Email</label>
       <Input
+        id="contact-email"
         type="email"
         name="email"
         placeholder="Your Email"
@@ -71,7 +75,9 @@ export default function ContactForm() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
+      <label className="sr-only" htmlFor="contact-subject">Subject</label>
       <Input
+        id="contact-subject"
         type="text"
         name="subject"
         placeholder="Subject"
@@ -80,7 +86,9 @@ export default function ContactForm() {
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
       />
+      <label className="sr-only" htmlFor="contact-message">Your Message</label>
       <Textarea
+        id="contact-message"
         name="message"
         placeholder="Your Message"
         required
@@ -92,7 +100,11 @@ export default function ContactForm() {
         <Button type="submit" disabled={status === 'Sending...'}>
           {status === 'Sending...' ? 'Sending...' : 'Send Message'}
         </Button>
-        {status && <p className="text-sm text-muted-foreground">{status}</p>}
+        {status && (
+          <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">
+            {status}
+          </p>
+        )}
       </div>
     </form>
   );
